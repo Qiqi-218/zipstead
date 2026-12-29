@@ -1,15 +1,23 @@
-# Zipstead
+# Zipstead · Google Photos Takeout space planner
 
-**Which Google Photos albums fit on this drive?** Open your Takeout ZIPs together, try different album selections and export one copy of each distinct media file. Everything runs locally in a single HTML file. English and 简体中文 included.
+**Which albums fit on your drive?** Check all your Takeout ZIPs together before unpacking them. See how much space each album actually adds, then save one copy of each distinct file with a map back to its original folders.
 
-[Download Zipstead.html](https://github.com/Qiqi-218/zipstead/releases/download/v0.1.0/Zipstead.html) · [中文使用说明](#中文使用说明) · [30 天调研报告](docs/research.zh-CN.md) · [Test results](docs/verification.md)
+**[Try the live demo](https://qiqi-218.github.io/zipstead/)**　·　[Download offline HTML](https://github.com/Qiqi-218/zipstead/releases/download/v0.1.0/Zipstead.html)　·　[中文使用说明](#中文使用说明)　·　[Test results](docs/verification.md)
 
-![Zipstead showing a synthetic 180 GB selection that needs 110 GB for distinct media](docs/preview.png)
+No account, uploads or installation. Your ZIPs stay on your device. Use desktop Chrome or Edge for folder export.
+
+![15-second demo using sample data. A 180 GB selection contains 110 GB of distinct files. Omitting the year folder brings it down to 88 GB.](docs/walkthrough.gif)
+
+[Watch the MP4](https://qiqi-218.github.io/zipstead/walkthrough.mp4) · [Still screenshot](docs/preview.png) · [Try two tiny test ZIPs](docs/samples/)
+
+### Why does skipping a 92 GB folder save only 22 GB?
+
+In the sample, 70 GB also belongs to other selected albums. Zipstead counts those files once. Click **Try 95 GB** in the web demo, then uncheck **Photos from 2025**. The selected media drops from 110 GB to 88 GB. This example uses synthetic numbers. Skipping a folder excludes files unique to it.
 
 ## Try it in a minute
 
 1. Save **Zipstead.html** and open it in desktop Chrome or Edge. No install, login, server or network connection needed. GitHub's code viewer only displays the source.
-2. Set free space to **95 GB** in the sample. The 92 GB year folder overlaps three albums. Removing it saves only 22 GB, enough to bring the total down to 88 GB. No files change.
+2. To test without private photos, use [these two synthetic ZIPs](docs/samples/). They contain a renamed duplicate, a different image with the same filename, and JSON in a different part.
 3. Choose or drop **all ZIPs from one Google Photos-only Takeout** at once. A new selection replaces the previous one. Check the part numbers against Google's list, especially the last part.
 4. Enter the destination's free space **after** downloading the ZIPs. The table shows how much space toggling each folder would add or free. This includes that folder's JSON files. Expand a duplicate group to see its original paths.
 5. Click **Verify & export** to check every supported media file and JSON in the loaded set, including unchecked folders. Inspect the updated numbers, then click **Choose folder**. A new randomly named directory is created inside the destination.
@@ -32,11 +40,17 @@
 
 ## 中文使用说明
 
-下载并用桌面版 Chrome 或 Edge 双击打开 `Zipstead.html`，右上角可切换语言。先用内置示例把可用空间改成 95 GB，取消第一行年份目录，观察预计占用从 110 GB 降到 88 GB。
+[在线试用](https://qiqi-218.github.io/zipstead/)或下载后用桌面版 Chrome 或 Edge 打开 `Zipstead.html`，右上角可切换语言。点击“试算 95 GB”或把可用空间改成 95 GB，取消第一行年份目录，观察预计占用从 110 GB 降到 88 GB。示例中的 92 GB 年份目录有 70 GB 与其他相册重合，取消后只节省 22 GB。也可以用[两份合成 ZIP](docs/samples/)测试真实读写。
 
 实际处理时，一次选齐同一批 Google 相册 ZIP，核对缺卷提示，手动填入下载完成后目标盘的可用空间。按文件夹勾选，点击“核验并导出”，确认更新后的容量，再点“选择导出目录”。程序只在新目录写入去重后的媒体、原始 JSON 和 `albums.json` 来源索引，不修改压缩包。核验需要读取所有已加载的媒体和 JSON，大文件请耐心等待。
 
 请给索引和磁盘开销留余量。仅处理已下载的 ZIP，不能证明云端导出完整，也不自动修复日期。请保留原件，检查完成提示并抽查导出内容。索引包含私人文件名，请勿随意公开。
+
+## Privacy and feedback
+
+GitHub Pages serves one HTML document with inline code. ZIP scanning, hashing and export run on the device. The app has no analytics or upload endpoint. The [reader and writer](src/engine.js) and [web demo additions](tools/pages.mjs) are available for inspection. Opening links to GitHub or fetching sample ZIPs makes a separate request. For disconnected use, download the offline HTML.
+
+If this helped you plan a migration, star the repository to find it again. [Report a problem](https://github.com/Qiqi-218/zipstead/issues/new) with your browser, approximate ZIP count and a synthetic reproduction. Please keep personal filenames, photos, maps and logs private.
 
 ## Develop
 
@@ -45,11 +59,15 @@ Node.js 24 and npm. The committed build runs without Node.js.
 ```sh
 npm ci --ignore-scripts
 npm run build
+npm run pages
 npm test
 npm run test:browser
+npm run test:pages
 node tests/scale.mjs
 ```
 
 The browser test expects an installed Chrome. Set `BROWSER_CHANNEL=msedge` to use Edge. It runs against an isolated in-memory test origin, with the directory picker replaced by browser-private storage. Third-party license texts for zip.js and @noble/hashes are embedded in the HTML.
 
-Independent project. No affiliation with Google.
+The Pages build adds links and a sample shortcut without changing the archive engine. Run `node tools/record.mjs` with Chrome and FFmpeg to record the walkthrough. [Why this workflow? · 30 天调研报告](docs/research.zh-CN.md)
+
+Independent project. No affiliation with Google. The application is free to use. No open-source license has been granted for the project's own code. Third-party licenses are embedded in the HTML.

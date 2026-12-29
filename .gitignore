@@ -1,6 +1,8 @@
 node_modules/
 .tmp/
 *.zip
+!docs/samples/takeout-demo-001.zip
+!docs/samples/takeout-demo-002.zip
 *.log
 .DS_Store
 Thumbs.db
