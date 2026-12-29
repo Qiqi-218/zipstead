@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Zipstead · Takeout space planner</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<header>
+  <strong><i data-i="layers"></i>Zipstead</strong>
+  <nav><span><i data-i="lock"></i><span id="privacy"></span></span>
+    <button id="lang"></button><button id="help"><i data-i="help"></i></button>
+  </nav>
+</header>
+<main>
+  <section class="intro">
+    <div><h1 id="title"></h1><p id="sub"></p></div>
+    <button id="choose"><i data-i="folder"></i><span id="chooseText"></span></button>
+    <input id="files" type="file" hidden multiple accept=".zip">
+  </section>
+  <div id="notice" role="alert" hidden></div>
+  <section class="panel">
+    <div class="row"><span id="label"></span><div class="tag"><span id="source"></span><button id="reset"><i data-i="reset"></i></button></div></div>
+    <div class="figures"><strong id="unique"></strong><span id="total"></span></div>
+    <div class="ruler" aria-hidden="true"></div>
+    <div class="legend"><span id="keep"></span><span id="save"></span><span id="meta" hidden></span></div>
+    <div class="actions">
+      <label for="free"><i data-i="drive"></i><span id="freeText"></span></label>
+      <input id="free" type="number" min="0" max="10000000" step="any" placeholder="—"> GB
+      <output id="balance" for="free"></output>
+      <button class="primary" id="run"><span id="runText"></span><i data-i="arrow"></i></button>
+    </div>
+    <div id="hint" hidden></div>
+    <div id="task" hidden><progress id="progress" max="1" value="0"></progress><span id="stage" role="status"></span><button id="cancel"></button></div>
+  </section>
+  <p id="message" role="status" hidden></p>
+  <div class="tabs">
+    <button id="albums"></button><button id="parts"></button><button id="dupes"></button>
+    <button id="download"><i data-i="download"></i><span id="downloadText"></span></button>
+  </div>
+  <div class="table-wrap"><table><thead id="head"></thead><tbody id="body"></tbody></table></div>
+  <div id="pages" hidden><button id="prev"><i data-i="back"></i></button><span id="page"></span><button id="next"><i data-i="arrow"></i></button></div>
+  <footer><i data-i="info"></i><span id="note"></span></footer>
+</main>
+<dialog id="guide"><button id="close"><i data-i="close"></i></button><h2 id="guideTitle"></h2><div id="details"></div></dialog>
+<script>/*CODE*/</script>
+<!--LICENSES-->
+</body></html>
