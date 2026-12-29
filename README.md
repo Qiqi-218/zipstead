@@ -2,7 +2,7 @@
 
 **Which Google Photos albums fit on this drive?** Open your Takeout ZIPs together, try different album selections and export one copy of each distinct media file. Everything runs locally in a single HTML file. English and 简体中文 included.
 
-[Download Zipstead.html](https://github.com/Qiqi-218/zipstead/raw/refs/heads/main/Zipstead.html) · [中文使用说明](#中文使用说明) · [30 天调研报告](docs/research.zh-CN.md) · [Test results](docs/verification.md)
+[Download Zipstead.html](https://github.com/Qiqi-218/zipstead/releases/download/v0.1.0/Zipstead.html) · [中文使用说明](#中文使用说明) · [30 天调研报告](docs/research.zh-CN.md) · [Test results](docs/verification.md)
 
 ![Zipstead showing a synthetic 180 GB selection that needs 110 GB for distinct media](docs/preview.png)
 
