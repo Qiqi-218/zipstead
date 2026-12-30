@@ -17,6 +17,7 @@ const licenses = await Promise.all(
     async (name) => name + '\n' + (await read('node_modules/' + name + '/LICENSE')),
   ),
 )
+licenses.unshift(await read('LICENSE'))
 const css = await read('src/style.css')
 const page = (await read('src/page.html'))
   .replace('/*STYLE*/', () => css)

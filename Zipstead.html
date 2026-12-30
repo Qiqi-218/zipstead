@@ -667,6 +667,28 @@ body.drag .panel {
 `+v("notice").textContent)}}var Cd=e=>Rl("read",async(t,n)=>hl(await Nd(e,t,n)));v("choose").onclick=()=>v("files").click();v("files").onchange=e=>{let t=[...e.target.files];e.target.value="",t.length&&Cd(t)};document.ondragover=e=>{e.preventDefault(),document.body.classList.add("drag")};document.ondragleave=()=>document.body.classList.remove("drag");document.ondrop=e=>{e.preventDefault(),document.body.classList.remove("drag"),on||Cd([...e.dataTransfer.files])};v("run").onclick=()=>{if(ge.sample){qe("message",ne("wait")),v("files").click();return}if(!vt)return Rl("checking",async(e,t)=>{await Dd(ge,e,t),vt=!0,qe("message",ne(window.showDirectoryPicker?"verified":"noWrite"))});if(v("free").reportValidity()){if(Il()){qe("notice",ne("tooSmall"));return}Rl("writing",async(e,t)=>{let n=await window.showDirectoryPicker({mode:"readwrite"}),r=await Ld(ge,mt,n,e,t);qe("message",ne("done")+" · "+r)})}};v("download").onclick=()=>{let e=we("a");e.href=URL.createObjectURL(new Blob([JSON.stringify(_l(ge,mt))],{type:"application/json"})),e.download="zipstead-"+(ge.sample?"sample":vt?"verified":"estimate")+".json",e.click(),setTimeout(()=>URL.revokeObjectURL(e.href),3e4)};v("cancel").onclick=()=>on?.abort();v("reset").onclick=()=>hl(dl());v("lang").onclick=()=>{mr=1-mr,Pd(),qe("message",""),go()};v("help").onclick=()=>v("guide").showModal();v("close").onclick=()=>v("guide").close();v("free").oninput=()=>{v("notice").textContent===ne("tooSmall")?go():Il()};for(let e of Al)v(e).onclick=()=>{Bt=e,kt=0,So()};v("prev").onclick=()=>{kt--,So()};v("next").onclick=()=>{kt++,So()};Pd();hl(dl());})();
 </script>
 <!--
+MIT License
+
+Copyright (c) 2026 Qiqi-218
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
 @zip.js/zip.js
 BSD 3-Clause License
 

@@ -1,6 +1,6 @@
 {
   "name": "zipstead",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "type": "module",
   "scripts": {
@@ -10,6 +10,7 @@
     "test": "node --test tests/*.test.js",
     "test:browser": "node tests/browser.mjs"
   },
+  "license": "MIT",
   "dependencies": {
     "@noble/hashes": "2.5.1",
     "@zip.js/zip.js": "2.31.0"

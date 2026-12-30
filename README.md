@@ -2,7 +2,7 @@
 
 **Which albums fit on your drive?** Check all your Takeout ZIPs together before unpacking them. See how much space each album actually adds, then save one copy of each distinct file with a map back to its original folders.
 
-**[Try the live demo](https://qiqi-218.github.io/zipstead/)**　·　[Download offline HTML](https://github.com/Qiqi-218/zipstead/releases/download/v0.1.0/Zipstead.html)　·　[中文使用说明](#中文使用说明)　·　[Test results](docs/verification.md)
+**[Try the live demo](https://qiqi-218.github.io/zipstead/)**　·　[Download offline HTML](https://github.com/Qiqi-218/zipstead/releases/latest/download/Zipstead.html)　·　[中文使用说明](#中文使用说明)　·　[Test results](docs/verification.md)
 
 No account, uploads or installation. Your ZIPs stay on your device. Use desktop Chrome or Edge for folder export.
 
@@ -70,4 +70,10 @@ The browser test expects an installed Chrome. Set `BROWSER_CHANNEL=msedge` to us
 
 The Pages build adds links and a sample shortcut without changing the archive engine. Run `node tools/record.mjs` with Chrome and FFmpeg to record the walkthrough. [Why this workflow? · 30 天调研报告](docs/research.zh-CN.md)
 
-Independent project. No affiliation with Google. The application is free to use. No open-source license has been granted for the project's own code. Third-party licenses are embedded in the HTML.
+## License
+
+All original Zipstead code is open source under the [MIT License](LICENSE), including the offline app, Pages build, tests, sample generator, recording tools and interoperability checks. You may use, modify and redistribute the software, including commercially, with the required copyright and license notice. Dependencies retain their own licenses. The HTML includes the MIT notice and the license texts for zip.js and @noble/hashes.
+
+Zipstead 的全部自有代码采用 [MIT 许可证](LICENSE)开源，允许商用、修改和再分发，请保留版权和许可声明。第三方依赖沿用其各自许可证。
+
+Independent project. No affiliation with Google or LibrePhotos.
